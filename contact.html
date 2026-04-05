@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اتصل بنا - نبات ذكي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>نبات ذكي</span>
+                </a>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="about.html">عن الخدمة</a></li>
+                    <li><a href="services.html">المميزات</a></li>
+                    <li><a href="form.html">إضافة نبات</a></li>
+                    <li><a href="dashboard.html">لوحة التحكم</a></li>
+                    <li><a href="contact.html" class="active">اتصل بنا</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>اتصل بنا</h1>
+            <p>نحن هنا للإجابة على جميع استفسارتك</p>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section style="padding: 5rem 0;">
+        <div class="container">
+            <div class="contact-grid">
+                <!-- Contact Info -->
+                <div class="contact-info">
+                    <h2 style="margin-bottom: 2rem;">📞 معلومات الاتصال</h2>
+                    
+                    <div class="contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <div>
+                            <h3>الهاتف</h3>
+                            <p>+966 50 000 0000</p>
+                            <p style="font-size: 0.9rem; color: var(--gray);">متاح من السبت إلى الخميس، من 9 صباحاً إلى 6 مساءً</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>البريد الإلكتروني</h3>
+                            <p>info@nabat-smart.com</p>
+                            <p>support@nabat-smart.com</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>العنوان</h3>
+                            <p>الرياض، المملكة العربية السعودية</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>ساعات العمل</h3>
+                            <p>السبت - الخميس: 9:00 صباحاً - 6:00 مساءً</p>
+                            <p>الجمعة: مغلق</p>
+                        </div>
+                    </div>
+
+                    <!-- Social Links -->
+                    <div style="margin-top: 2rem; padding-top: 2rem; border-top: 2px solid rgba(39, 174, 96, 0.2);">
+                        <h3 style="margin-bottom: 1rem;">تابعنا على وسائل التواصل</h3>
+                        <div class="social-links">
+                            <a href="https://facebook.com" target="_blank" class="social-icon" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                                <i class="fab fa-facebook"></i>
+                            </a>
+                            <a href="https://twitter.com" target="_blank" class="social-icon" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="https://instagram.com" target="_blank" class="social-icon" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://whatsapp.com" target="_blank" class="social-icon" style="width: 50px; height: 50px; font-size: 1.5rem;">
+                                <i class="fab fa-whatsapp"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="form-container" style="background: var(--light-green);">
+                    <h2 style="margin-bottom: 2rem;">📮 أرسل لنا رسالة</h2>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">الاسم الكامل</label>
+                            <input type="text" id="contactName" placeholder="أدخل اسمك" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactEmail">البريد الإلكتروني</label>
+                            <input type="email" id="contactEmail" placeholder="your@email.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactPhone">رقم الهاتف (اختياري)</label>
+                            <input type="tel" id="contactPhone" placeholder="رقم هاتفك">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactSubject">الموضوع</label>
+                            <select id="contactSubject" required>
+                                <option value="">-- اختر موضوع الرسالة --</option>
+                                <option value="complaint">شكوى</option>
+                                <option value="request">طلب ميزة جديدة</option>
+                                <option value="suggestion">اقتراح</option>
+                                <option value="support">طلب دعم فني</option>
+                                <option value="partnership">فرصة تعاون</option>
+                                <option value="other">أخرى</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="contactMessage">الرسالة</label>
+                            <textarea id="contactMessage" rows="5" placeholder="اكتب رسالتك هنا..." required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+                            <i class="fas fa-paper-plane"></i> إرسال الرسالة
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section style="padding: 5rem 0; background: var(--light-gray);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">❓ أسئلة متكررة</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; margin-bottom: 1.5rem; box-shadow: var(--shadow);">
+                    <h4 style="color: var(--primary-green); margin-bottom: 0.5rem;">هل يمكنني الحصول على البرنامج على الهاتف المحمول؟</h4>
+                    <p>نعم! يمكنك الوصول إلى الموقع من أي متصفح هاتفي. نحن نعمل أيضاً على تطبيقات أصلية للهواتف الذكية</p>
+                </div>
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; margin-bottom: 1.5rem; box-shadow: var(--shadow);">
+                    <h4 style="color: var(--primary-green); margin-bottom: 0.5rem;">هل النظام مجاني؟</h4>
+                    <p>نعم! النسخة الأساسية من النظام مجانية تماماً. هناك أيضاً نسخة بريميوم برسوم اشتراك شهرية</p>
+                </div>
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; margin-bottom: 1.5rem; box-shadow: var(--shadow);">
+                    <h4 style="color: var(--primary-green); margin-bottom: 0.5rem;">كيف أحذف حسابي؟</h4>
+                    <p>يمكنك حذف حسابك وجميع البيانات من إعدادات الحساب بسهولة في أي وقت</p>
+                </div>
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; margin-bottom: 1.5rem; box-shadow: var(--shadow);">
+                    <h4 style="color: var(--primary-green); margin-bottom: 0.5rem;">هل يمكن للشركات استخدام النظام؟</h4>
+                    <p>نعم! لدينا خطط خاصة للشركات والمشاتل. اتصل بنا للحصول على عرض مخصص</p>
+                </div>
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h4 style="color: var(--primary-green); margin-bottom: 0.5rem;">كيف أبلغ عن خطأ أو مشكلة؟</h4>
+                    <p>يمكنك الإبلاغ عن أي مشاكل من خلال البريد الإلكتروني أو النموذج الموجود على هذه الصفحة</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>نبات ذكي 🌱</h3>
+                    <p>نظام متقدم لمراقبة صحة النبات والعناية به بذكاء عالي</p>
+                </div>
+                <div class="footer-section">
+                    <h4>الروابط السريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="about.html">عن الخدمة</a></li>
+                        <li><a href="services.html">المميزات</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تابعنا</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 نبات ذكي. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('contactName').value;
+            const email = document.getElementById('contactEmail').value;
+            const phone = document.getElementById('contactPhone').value;
+            const subject = document.getElementById('contactSubject').value;
+            const message = document.getElementById('contactMessage').value;
+            
+            // In a real app, this would send to a server
+            alert(`شكراً لك يا ${name}! تم استقبال رسالتك وسنرد عليك قريباً إن شاء الله.`);
+            document.getElementById('contactForm').reset();
+        });
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>

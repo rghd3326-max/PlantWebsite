@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة التحكم - نبات ذكي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>نبات ذكي</span>
+                </a>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="about.html">عن الخدمة</a></li>
+                    <li><a href="services.html">المميزات</a></li>
+                    <li><a href="form.html">إضافة نبات</a></li>
+                    <li><a href="dashboard.html" class="active">لوحة التحكم</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>📊 لوحة التحكم</h1>
+            <p>مراقب جميع نباتاتك في مكان واحد</p>
+        </div>
+    </section>
+
+    <!-- Dashboard Content -->
+    <section style="padding: 5rem 0;">
+        <div class="container">
+            <!-- Stats Section -->
+            <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); margin-bottom: 3rem;">
+                <div style="background: linear-gradient(135deg, #27ae60, #2ecc71); color: var(--white); padding: 2rem; border-radius: 15px; text-align: center;">
+                    <h3 id="totalPlants" style="font-size: 2.5rem; margin-bottom: 0.5rem;">0</h3>
+                    <p>إجمالي النباتات</p>
+                </div>
+                <div style="background: linear-gradient(135deg, #f39c12, #f1c40f); color: var(--white); padding: 2rem; border-radius: 15px; text-align: center;">
+                    <h3 id="healthyPlants" style="font-size: 2.5rem; margin-bottom: 0.5rem;">0</h3>
+                    <p>نباتات بصحة جيدة</p>
+                </div>
+                <div style="background: linear-gradient(135deg, #ffc107, #ff9800); color: var(--white); padding: 2rem; border-radius: 15px; text-align: center;">
+                    <h3 id="needCare" style="font-size: 2.5rem; margin-bottom: 0.5rem;">0</h3>
+                    <p>تحتاج عناية</p>
+                </div>
+                <div style="background: linear-gradient(135deg, #e74c3c, #c0392b); color: var(--white); padding: 2rem; border-radius: 15px; text-align: center;">
+                    <h3 id="urgentPlants" style="font-size: 2.5rem; margin-bottom: 0.5rem;">0</h3>
+                    <p>حالات عاجلة</p>
+                </div>
+            </div>
+
+            <!-- Dashboard -->
+            <div class="dashboard">
+                <h2 style="text-align: center; margin-bottom: 2rem;">🌱 نباتاتك</h2>
+                <div id="plantCards"></div>
+                
+                <!-- Add Demo Plants Button -->
+                <div style="text-align: center; margin-top: 2rem;">
+                    <button onclick="addDemoPlants()" class="btn btn-primary" id="demoButton">
+                        <i class="fas fa-flask"></i> تحميل نباتات تجريبية
+                    </button>
+                    <a href="form.html" class="btn btn-secondary" style="margin-right: 1rem;">
+                        <i class="fas fa-plus"></i> إضافة نبات جديد
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section style="padding: 5rem 0; background: var(--light-gray);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">💡 النصائح الذهبية للعناية بالنباتات</h2>
+            <div class="features-grid">
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h3>💧 الري</h3>
+                    <p>الري المنتظم مهم جداً. لا تسقِ نباتك إلا عندما تكون التربة جافة - الإفراط في الري قد يقتل النبات</p>
+                </div>
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h3>☀️ الضوء</h3>
+                    <p>تأكد من أن نبات يحصل على الضوء المناسب. معظم النباتات تحتاج 6-8 ساعات ضوء يومياً</p>
+                </div>
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h3>🌡️ الحرارة</h3>
+                    <p>حافظ على درجة حرارة معتدلة. معظم النباتات المنزلية تفضل درجات حرارة بين 15-25 درجة مئوية</p>
+                </div>
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h3>🌍 التربة</h3>
+                    <p>استخدم تربة جيدة التصريف. التربة الرديئة قد تؤدي إلى تعفن الجذور والأمراض</p>
+                </div>
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h3>✋ اللمس والفحص</h3>
+                    <p>لمس التربة بانتظام لمعرفة مستوى الرطوبة. إذا كانت رطبة جداً، انتظر قبل الري</p>
+                </div>
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h3>🔍 الملاحظة</h3>
+                    <p>راقب أوراق النبات بحثاً عن أي علامات مرض أو إجهاد. التدخل المبكر يمكن أن ينقذ النبات</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>نبات ذكي 🌱</h3>
+                    <p>نظام متقدم لمراقبة صحة النبات والعناية به بذكاء عالي</p>
+                </div>
+                <div class="footer-section">
+                    <h4>الروابط السريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="about.html">عن الخدمة</a></li>
+                        <li><a href="services.html">المميزات</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تابعنا</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 نبات ذكي. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+    <script>
+        // Update stats
+        function updateStats() {
+            const plants = loadPlants();
+            document.getElementById('totalPlants').textContent = plants.length;
+            
+            let healthy = 0, needCare = 0, urgent = 0;
+            plants.forEach(plant => {
+                const status = getWateringStatus(plant);
+                if (status === 'success') healthy++;
+                else if (status === 'warning') needCare++;
+                else urgent++;
+            });
+            
+            document.getElementById('healthyPlants').textContent = healthy;
+            document.getElementById('needCare').textContent = needCare;
+            document.getElementById('urgentPlants').textContent = urgent;
+            
+            // Hide demo button if plants exist
+            if (plants.length > 0) {
+                document.getElementById('demoButton').style.display = 'none';
+            }
+        }
+        
+        // Initialize dashboard
+        document.addEventListener('DOMContentLoaded', () => {
+            updateStats();
+            renderDashboard();
+        });
+    </script>
+</body>
+</html>

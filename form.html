@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إضافة نبات - نبات ذكي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-wrapper">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-leaf"></i>
+                    <span>نبات ذكي</span>
+                </a>
+                <div class="hamburger" id="hamburger">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html">الرئيسية</a></li>
+                    <li><a href="about.html">عن الخدمة</a></li>
+                    <li><a href="services.html">المميزات</a></li>
+                    <li><a href="form.html" class="active">إضافة نبات</a></li>
+                    <li><a href="dashboard.html">لوحة التحكم</a></li>
+                    <li><a href="contact.html">اتصل بنا</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Hero -->
+    <section class="page-hero">
+        <div class="container">
+            <h1>إضافة نبات جديد</h1>
+            <p>أدخل بيانات النبات وسنحلل احتياجاته لك</p>
+        </div>
+    </section>
+
+    <!-- Form Section -->
+    <section style="padding: 5rem 0;">
+        <div class="container">
+            <div class="form-container">
+                <h2>📋 معلومات النبات</h2>
+                <form id="plantForm">
+                    <div class="form-group">
+                        <label for="plantName">🌿 اسم النبات</label>
+                        <input type="text" id="plantName" placeholder="مثال: نبات الروزماري، صبار، وردة حمراء" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="plantType">📚 نوع النبات</label>
+                        <select id="plantType" required>
+                            <option value="">-- اختر نوع النبات --</option>
+                            <option value="succulent">🌵 صبار / عصاري</option>
+                            <option value="flower">🌹 زهري</option>
+                            <option value="herb">🌿 أعشاب</option>
+                            <option value="tree">🌳 شجرة</option>
+                            <option value="vegetable">🥬 خضروات</option>
+                            <option value="cactus">🌵 صبار الصحراء</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lastWatered">💧 آخر تاريخ ري</label>
+                        <input type="date" id="lastWatered" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="location">📍 الموقع</label>
+                        <select id="location" required>
+                            <option value="">-- اختر الموقع --</option>
+                            <option value="indoor">🏠 داخلي (في المنزل)</option>
+                            <option value="outdoor">🌳 خارجي (في الحديقة)</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lightHours">☀️ ساعات الضوء اليومية</label>
+                        <input type="number" id="lightHours" min="0" max="24" placeholder="أدخل العدد من 0 إلى 24" required>
+                        <p style="margin-top: 0.5rem; font-size: 0.85rem; color: var(--gray);">💡 نصيحة: معظم النباتات تحتاج 6-8 ساعات من الضوء يومياً</p>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem; padding: 1.2rem;">
+                        <i class="fas fa-rocket"></i> تحليل النبات
+                    </button>
+                </form>
+
+                <!-- Results Section -->
+                <div id="results" class="results">
+                    <!-- Results will appear here -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section style="padding: 5rem 0; background: var(--light-gray);">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">💚 نصائح مهمة لملء النموذج</h2>
+            <div class="features-grid" style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h3>🌿 اسم النبات</h3>
+                    <p>أدخل اسم يساعدك على تذكر النبات - يمكن أن يكون اسم النوع أو اسم شخصي تختاره</p>
+                </div>
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h3>📚 نوع النبات</h3>
+                    <p>اختر النوع الصحيح - هذا مهم جداً لأن كل نوع له احتياجات ري وضوء مختلفة</p>
+                </div>
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h3>💧 تاريخ آخر ري</h3>
+                    <p>أدخل اليوم الذي سقيت فيه النبات آخر مرة - هذا يساعد النظام على حساب احتياجاته</p>
+                </div>
+                <div style="background: var(--white); padding: 2rem; border-radius: 15px; box-shadow: var(--shadow);">
+                    <h3>☀️ ساعات الضوء</h3>
+                    <p>قدّر عدد ساعات الضوء المباشر أو غير المباشر التي يتعرض لها النبات يومياً</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section style="padding: 5rem 0;">
+        <div class="container">
+            <h2 style="text-align: center; margin-bottom: 3rem;">❓ أسئلة متكررة</h2>
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div style="background: var(--light-green); padding: 2rem; border-radius: 15px; margin-bottom: 1.5rem;">
+                    <h4 style="color: var(--primary-green); margin-bottom: 0.5rem;">كيف أعرف عدد ساعات الضوء التي يتعرض لها نبات؟</h4>
+                    <p>يمكنك تقدير ذلك بملاحظة عدد الساعات التي يسقط فيها الضوء على النبات - سواء كان مباشراً أو غير مباشر (من خلال الستائر)</p>
+                </div>
+                <div style="background: var(--light-green); padding: 2rem; border-radius: 15px; margin-bottom: 1.5rem;">
+                    <h4 style="color: var(--primary-green); margin-bottom: 0.5rem;">ما الذي يحدث بعد إدخال البيانات؟</h4>
+                    <p>سيحلل النظام البيانات ويخبرك بحالة النبات الحالية والوقت المقترح للري القادم والتوصيات الخاصة</p>
+                </div>
+                <div style="background: var(--light-green); padding: 2rem; border-radius: 15px; margin-bottom: 1.5rem;">
+                    <h4 style="color: var(--primary-green); margin-bottom: 0.5rem;">هل يمكنني إضافة عدة نباتات؟</h4>
+                    <p>نعم بالتأكيد! يمكنك إضافة عدد غير محدود من النباتات ومراقبة جميعها من لوحة التحكم</p>
+                </div>
+                <div style="background: var(--light-green); padding: 2rem; border-radius: 15px;">
+                    <h4 style="color: var(--primary-green); margin-bottom: 0.5rem;">هل بيانات نباتاتي آمنة؟</h4>
+                    <p>نعم، بيانات النباتات تُحفظ بشكل آمن في جهازك وتُتزامن مع السحابة لضمان عدم فقدانها</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>لديك نبات جديد؟</h2>
+            <p>أضفه الآن وابدأ بمراقبة صحته 🌱</p>
+            <a href="dashboard.html" class="btn btn-light">اذهب إلى لوحة التحكم</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>نبات ذكي 🌱</h3>
+                    <p>نظام متقدم لمراقبة صحة النبات والعناية به بذكاء عالي</p>
+                </div>
+                <div class="footer-section">
+                    <h4>الروابط السريعة</h4>
+                    <ul>
+                        <li><a href="index.html">الرئيسية</a></li>
+                        <li><a href="about.html">عن الخدمة</a></li>
+                        <li><a href="services.html">المميزات</a></li>
+                        <li><a href="contact.html">اتصل بنا</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>تابعنا</h4>
+                    <div class="social-links">
+                        <a href="#" class="social-icon"><i class="fab fa-facebook"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 نبات ذكي. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Set default date to today
+        document.addEventListener('DOMContentLoaded', () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('lastWatered').value = today;
+        });
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
